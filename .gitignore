@@ -42,6 +42,10 @@ logs/
 .parcel-cache/
 
 # Project files
+pm/
+.agent-name
+.agent-name-cc
+.claude/
 CLAUDE.md
 AGENTS.md
 server.js
