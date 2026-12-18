@@ -1,0 +1,14 @@
+pm/
+docs/
+scripts/
+public_html/
+gsc-reports/
+logs/
+.codex/
+.claude/
+.grok/
+.project-*
+.env*
+AGENTS.md
+CLAUDE.md
+gsc-service-account.json
