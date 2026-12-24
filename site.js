@@ -50,14 +50,45 @@
     })
   })
 
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (prefersReducedMotion) {
-    document.querySelectorAll('video').forEach(video => {
-      video.autoplay = false
-      video.loop = false
-      video.pause()
-      video.removeAttribute('autoplay')
-      video.removeAttribute('loop')
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+  const hero = document.querySelector('.hero-laptop')
+  const preview = hero?.querySelector('.hero-laptop-video')
+  const label = hero?.querySelector('.showcase-label')
+  const projects = Array.from(document.querySelectorAll('.portfolio-item[data-portfolio-name]'))
+    .map(card => ({ card, video: card.querySelector('video.portfolio-video[src]') }))
+    .filter(({ video }) => video)
+
+  if (preview && label && projects.length) {
+    // Keep the static link as a fallback, but avoid consecutive repeats on reload.
+    let previous
+    try {
+      previous = sessionStorage.getItem('lastHeroVideo')
+    } catch { /* Storage may be disabled. */ }
+    const others = projects.filter(({ video }) => video.src !== previous)
+    const choices = others.length ? others : projects
+    const { card: project, video } = choices[Math.floor(Math.random() * choices.length)]
+    const url = new URL(project.href)
+    url.searchParams.set('utm_medium', 'hero')
+    url.searchParams.set('utm_campaign', 'showcase')
+    hero.href = url.href
+    hero.dataset.portfolioName = project.dataset.portfolioName
+    hero.setAttribute('aria-label', project.getAttribute('aria-label'))
+    label.textContent = project.dataset.portfolioName
+    preview.preload = 'metadata'
+    preview.src = video.src
+    try {
+      sessionStorage.setItem('lastHeroVideo', preview.src)
+    } catch { /* Random selection still works without storage. */ }
+  }
+
+  const updateMotion = () => {
+    document.querySelectorAll('.hero-laptop-video, .portfolio-video').forEach(video => {
+      video.autoplay = !reducedMotion.matches
+      video.loop = !reducedMotion.matches
+      if (reducedMotion.matches) video.pause()
+      else video.play().catch(() => { /* Leave the poster if playback is blocked. */ })
     })
   }
+  updateMotion()
+  reducedMotion.addEventListener('change', updateMotion)
 })()
