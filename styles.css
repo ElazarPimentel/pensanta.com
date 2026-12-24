@@ -599,6 +599,22 @@ button:focus-visible {
   background: var(--color-cream);
 }
 
+.video-toggle {
+  display: block;
+  margin: 1rem auto;
+  padding: 0.5rem 1rem;
+  border: 0;
+  background: transparent;
+  color: var(--color-charcoal);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.video-toggle[hidden] {
+  display: none;
+}
+
 .portfolio-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

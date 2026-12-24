@@ -55,7 +55,7 @@
   const preview = hero?.querySelector('.hero-laptop-video')
   const label = hero?.querySelector('.showcase-label')
   const projects = Array.from(document.querySelectorAll('.portfolio-item[data-portfolio-name]'))
-    .map(card => ({ card, video: card.querySelector('video.portfolio-video[src]') }))
+    .map(card => ({ card, video: card.querySelector('video.portfolio-video[data-hero-src]') }))
     .filter(({ video }) => video)
 
   if (preview && label && projects.length) {
@@ -64,7 +64,7 @@
     try {
       previous = sessionStorage.getItem('lastHeroVideo')
     } catch { /* Storage may be disabled. */ }
-    const others = projects.filter(({ video }) => video.src !== previous)
+    const others = projects.filter(({ video }) => video.dataset.heroSrc !== previous)
     const choices = others.length ? others : projects
     const { card: project, video } = choices[Math.floor(Math.random() * choices.length)]
     const url = new URL(project.href)
@@ -75,20 +75,51 @@
     hero.setAttribute('aria-label', project.getAttribute('aria-label'))
     label.textContent = project.dataset.portfolioName
     preview.preload = 'metadata'
-    preview.src = video.src
+    preview.poster = video.poster
+    preview.src = video.dataset.heroSrc
     try {
-      sessionStorage.setItem('lastHeroVideo', preview.src)
+      sessionStorage.setItem('lastHeroVideo', video.dataset.heroSrc)
     } catch { /* Random selection still works without storage. */ }
   }
 
-  const updateMotion = () => {
-    document.querySelectorAll('.hero-laptop-video, .portfolio-video').forEach(video => {
-      video.autoplay = !reducedMotion.matches
-      video.loop = !reducedMotion.matches
-      if (reducedMotion.matches) video.pause()
-      else video.play().catch(() => { /* Leave the poster if playback is blocked. */ })
+  const videos = document.querySelectorAll('.hero-laptop-video, .portfolio-video')
+  const visible = new Set()
+  let paused = reducedMotion.matches
+  const controls = document.querySelectorAll('.video-toggle')
+  const updateVideo = video => {
+    if (paused || !visible.has(video)) video.pause()
+    else video.play().catch(() => { /* Leave the poster if playback is blocked. */ })
+  }
+  const observer = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting) visible.add(target)
+      else visible.delete(target)
+      updateVideo(target)
+    }
+  })
+  videos.forEach(video => observer.observe(video))
+  // Browser media selection runs on load, not on every viewport resize.
+  const cardSource = document.querySelector('.portfolio-video source[media]')
+  if (cardSource) {
+    window.matchMedia(cardSource.media).addEventListener('change', () => {
+      for (const { video } of projects) {
+        video.load()
+        updateVideo(video)
+      }
     })
   }
-  updateMotion()
-  reducedMotion.addEventListener('change', updateMotion)
+  const setPaused = value => {
+    paused = value
+    controls.forEach(button => {
+      button.textContent = paused ? button.dataset.resume : button.dataset.pause
+    })
+    videos.forEach(updateVideo)
+  }
+  controls.forEach(button => {
+    button.dataset.pause = button.textContent
+    button.hidden = false
+    button.addEventListener('click', () => setPaused(!paused))
+  })
+  setPaused(paused)
+  reducedMotion.addEventListener('change', () => setPaused(reducedMotion.matches))
 })()
