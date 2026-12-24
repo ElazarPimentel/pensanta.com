@@ -634,20 +634,12 @@ button:focus-visible {
   display: block;
 }
 
-.portfolio-item:hover .portfolio-preview {
-  transform: scale(1.02);
-}
-
-.portfolio-item:hover .portfolio-video {
-  transform: scale(1.05);
-}
-
 .portfolio-preview {
   position: relative;
-  aspect-ratio: 4/3;
+  padding: 10px 10px 14px;
   background: #161616;
   overflow: hidden;
-  transition: transform var(--transition-base);
+  border-radius: 12px;
 }
 
 .portfolio-preview::before {
@@ -677,13 +669,11 @@ button:focus-visible {
 }
 
 .portfolio-video {
-  position: absolute;
-  inset: 10px 10px 14px 10px;
-  width: calc(100% - 20px);
-  height: calc(100% - 24px);
-  object-fit: cover;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
   border-radius: 3px;
-  transition: transform var(--transition-base);
 }
 
 .portfolio-info {
