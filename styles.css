@@ -9,7 +9,8 @@
   --color-text: #3d3d3d;
   --color-text-muted: #595959;
   --color-accent: #4a9eff;
-  --color-accent-hover: #2980ff;
+  --color-action: #185f9c;
+  --color-accent-hover: #104970;
   --color-gold: #c9a227;
   --color-sage: #7d9a78;
   --color-border: #e8e4dc;
@@ -136,9 +137,11 @@
   margin-bottom: 1rem;
 }
 
+.feature h2,
 .feature h3 {
   color: var(--color-charcoal);
   font-size: 2rem;
+  margin-bottom: 0;
 }
 
 .work .section-label,
@@ -223,6 +226,12 @@
   padding: 0 1.25rem 1.25rem;
   font-size: 0.9rem;
   gap: 0.5rem 1rem;
+}
+
+.project-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 @media (max-width: 760px) {
@@ -367,7 +376,7 @@ button:focus-visible {
 }
 
 .nav-links a:hover {
-  color: var(--color-accent);
+  color: var(--color-action);
 }
 
 .nav-cta {
@@ -393,7 +402,7 @@ button:focus-visible {
 }
 
 .nav-lang:hover {
-  color: var(--color-accent) !important;
+  color: var(--color-action) !important;
   border-color: var(--color-accent);
 }
 
@@ -492,7 +501,7 @@ button:focus-visible {
   align-items: center;
   gap: 0.5rem;
   padding: 1rem 2rem;
-  background: var(--color-accent);
+  background: var(--color-action);
   color: white;
   text-decoration: none;
   font-weight: 600;
@@ -657,7 +666,7 @@ button:focus-visible {
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--color-accent);
+  color: var(--color-action);
   margin-bottom: 1rem;
 }
 
@@ -973,7 +982,7 @@ button:focus-visible {
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--color-accent);
+  color: var(--color-action);
   margin-bottom: 0.5rem;
 }
 
@@ -992,7 +1001,7 @@ button:focus-visible {
   border: 1px solid var(--color-border);
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--color-sage);
+  color: #375a3e;
   letter-spacing: 0.02em;
 }
 
@@ -1337,7 +1346,7 @@ button:focus-visible {
   display: block;
   font-family: var(--font-display);
   font-size: 1.5rem;
-  color: var(--color-accent);
+  color: var(--color-action);
   margin-bottom: 1rem;
 }
 
@@ -1439,7 +1448,7 @@ button:focus-visible {
 }
 
 .contact-item a:hover {
-  color: var(--color-accent);
+  color: var(--color-action);
 }
 
 .contact-cta-box {
@@ -1470,7 +1479,7 @@ button:focus-visible {
   justify-content: center;
   gap: 0.75rem;
   padding: 1.25rem 2.5rem;
-  background: #25D366;
+  background: #11763d;
   color: white;
   text-decoration: none;
   font-weight: 600;
@@ -1480,7 +1489,7 @@ button:focus-visible {
 }
 
 .btn-whatsapp:hover {
-  background: #20bd5a;
+  background: #0c5b30;
   transform: translateY(-2px);
   box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
 }
@@ -1638,7 +1647,7 @@ button:focus-visible {
 .team-role {
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--color-accent);
+  color: var(--color-action);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-bottom: 1rem;
@@ -1665,7 +1674,7 @@ button:focus-visible {
 }
 
 .team-links a:hover {
-  color: var(--color-accent);
+  color: var(--color-action);
 }
 
 /* ========================================
@@ -1824,7 +1833,7 @@ button:focus-visible {
 
 .tool-btn {
   padding: 0.75rem 1.5rem;
-  background: var(--color-accent);
+  background: var(--color-action);
   color: white;
   border: none;
   font-weight: 600;
@@ -1873,6 +1882,7 @@ button:focus-visible {
 }
 
 .ip-label {
+  display: block;
   font-size: 0.75rem;
   color: rgba(255, 255, 255, 0.5);
   text-transform: uppercase;
@@ -1979,9 +1989,12 @@ button:focus-visible {
 
   .nav-toggle {
     display: inline-flex;
+    position: relative;
+    z-index: 1001;
   }
 
   .nav-links {
+    visibility: hidden;
     position: absolute;
     top: 100%;
     right: 1.5rem;
@@ -2000,6 +2013,7 @@ button:focus-visible {
   }
 
   .nav-links.open {
+    visibility: visible;
     opacity: 1;
     transform: translateY(0);
     pointer-events: auto;
@@ -2010,6 +2024,7 @@ button:focus-visible {
   }
 
   .nav-backdrop {
+    visibility: hidden;
     display: block;
     position: fixed;
     inset: 0;
@@ -2021,6 +2036,7 @@ button:focus-visible {
   }
 
   .nav-backdrop.show {
+    visibility: visible;
     opacity: 1;
     pointer-events: auto;
   }

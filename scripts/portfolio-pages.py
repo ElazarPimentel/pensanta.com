@@ -2,6 +2,7 @@
 from html import escape
 from pathlib import Path
 from urllib.parse import quote
+import json
 import re
 
 ORIGIN = 'https://pensanta.com'
@@ -57,6 +58,35 @@ cases = {
          'We separated articles from service pages so the firm can share a specific answer instead of asking someone to find it on the homepage.'),
         ('Quiero un sitio para mi estudio jurídico', 'Discuss my law firm website')),
 }
+
+# Public examples on the client sites, in the language of each case study.
+walkthroughs = {
+    'hormigon-acero': (
+        '/grietas-en-paredes',
+        ('Una guía que empieza por lo que se ve', 'Starting with what’s visible'),
+        ('La guía distingue, por ejemplo, una grieta diagonal que nace en la esquina de una ventana de otra que sigue las juntas de los ladrillos. Los subtítulos permiten ir directo a la descripción que mejor coincide con su pared. Al final, un enlace lleva a la página de peritaje estructural, que explica en qué consiste la visita de un ingeniero.',
+         'The guide has separate headings for a diagonal crack starting at a window and a stepped crack along brick joints. A homeowner can jump to the description that matches their wall. A related link leads to the structural inspection page, where the firm explains what happens during a site visit. The visitor has a way to describe the problem when they call.'),
+        ('Ver la guía de grietas', 'Read the guide to wall cracks')),
+    'aquilon': (
+        '/escuela-navegacion.html',
+        ('Cómo sabe la escuela qué curso te interesa', 'A course inquiry that names the course'),
+        ('En la página de la escuela se pueden comparar los cursos de Conductor Náutico y Timonel de Yate. Cada ficha indica qué habilita el título y tiene su propio botón de consulta. Al elegir Timonel de Yate, WhatsApp abre un mensaje que ya menciona ese curso. El visitante puede editarlo antes de enviarlo. La escuela sabe por qué curso le escriben sin tener que preguntarlo en su primera respuesta.',
+         'On the sailing school page, visitors can compare the Conductor Náutico and Timonel de Yate courses. Each course explains what the qualification allows and has its own inquiry button. Choose Timonel de Yate and WhatsApp opens with that course name in the draft. The visitor can edit it before sending. The school can then answer a question about dates or course content without having to ask which course the visitor meant.'),
+        ('Comparar los cursos de navegación', 'Compare sailing courses')),
+    'puia-dental-care': (
+        '/servicios.html#orientacion-tratamientos',
+        ('Una respuesta que se puede compartir', 'A direct link to a patient question'),
+        ('El equipo puede enviar un enlace que abre la página justo en la sección sobre muelas de juicio y reemplazo de dientes. Así, la persona que recibió el mensaje puede leer la explicación, consultar las referencias y después conocer al profesional antes de pedir un turno.',
+         'The team can share a link that opens the services page right at the section on wisdom teeth and tooth replacement. Visitors can read the relevant answer and check its sources. If they want to learn about the clinician, the team directory leads to Dr. Sebastián Puia’s profile, where specialties, academic experience and publications appear under separate headings.'),
+        ('Ver la orientación sobre tratamientos', 'See the treatment guide')),
+    'dra-andrea-esparza': (
+        '/articulos/como-pedir-una-perimetral',
+        ('Preguntas distintas, enlaces distintos', 'Separate links for separate questions'),
+        ('El título «¿Cuánto cuesta? Patrocinio gratuito» permite encontrar esa respuesta al recorrer la nota desde el celular. Para saber cuánto dura la medida, hay un enlace a una nota específica. La opción de contacto lleva al lector a los datos del estudio sin obligarlo a volver al menú.',
+         'The article distinguishes where to apply from how long an order lasts. A reader can go straight to the section on costs and free legal support. A separate link opens a guide on duration. At the end, the contact button takes the reader to the firm’s contact details, so the next step is clear even for someone who arrived directly from a search.'),
+        ('Leer el artículo del estudio', 'Read the legal guide')),
+}
+
 for key in cases:
     routes[key] = ('/proyectos/' + key + '/', '/en/projects/' + key + '/')
 
@@ -99,17 +129,54 @@ for lang, home in enumerate(('/', '/en/')):
         return '<div class="work-links">' + ''.join(
             f'<a href="{url(k)}">{names[k]} →</a>' for k in keys) + '</div>'
 
-    def preview(key):
+    def preview(key, level=3):
         video, name, sector, question, *_ = cases[key]
         return f"""<a class="feature" href="{url(key)}">
           <img src="/videos/posters/{video}.webp" width="600" height="338" alt="" />
           <span class="section-label">{sector[lang]}</span>
-          <h3>{name}</h3><p>{question[lang]}</p>
+          <h{level}>{name}</h{level}><p>{question[lang]}</p>
           <span class="read-link">{t('Cómo lo hicimos','How we built it')} →</span>
         </a>"""
 
     def heading(title, intro, visual=''):
         return f'<div class="work-head"><div><h1>{title}</h1><p>{intro}</p></div>{visual}</div>'
+
+    def page_schema(key, name, desc, canonical):
+        page = {
+            '@context': 'https://schema.org',
+            '@type': 'CollectionPage' if key == 'work' else 'WebPage',
+            '@id': canonical + '#page',
+            'url': canonical,
+            'name': name,
+            'description': desc,
+            'inLanguage': t('es-AR', 'en'),
+            'isPartOf': {'@id': ORIGIN + home + '#website'},
+            'publisher': {'@id': ORIGIN + '/#business'},
+        }
+        if key in ('web', 'apps'):
+            page['mainEntity'] = {
+                '@type': 'Service', 'name': name, 'url': canonical,
+                'provider': {'@id': ORIGIN + '/#business'},
+                'serviceType': t('Diseño de sitios web', 'Website design') if key == 'web'
+                               else t('Desarrollo de aplicaciones a medida', 'Custom web application development'),
+            }
+        if key in cases:
+            page['primaryImageOfPage'] = {
+                '@type': 'ImageObject',
+                'url': ORIGIN + '/videos/posters/' + cases[key][0] + '.webp',
+            }
+        trail = [(t('Inicio', 'Home'), ORIGIN + home)]
+        if key in cases:
+            trail.append((t('Proyectos', 'Projects'), ORIGIN + url('work')))
+        trail.append((cases[key][1] if key in cases else name, canonical))
+        page['breadcrumb'] = {
+            '@type': 'BreadcrumbList',
+            'itemListElement': [
+                {'@type': 'ListItem', 'position': i, 'name': label, 'item': address}
+                for i, (label, address) in enumerate(trail, 1)
+            ],
+        }
+        return json.dumps(page, ensure_ascii=False, indent=2).replace('<', r'\u003c')
 
     def publish(key, title, desc, body, cta, topic):
         es, en = routes[key]
@@ -117,6 +184,7 @@ for lang, home in enumerate(('/', '/en/')):
         other = ORIGIN + routes[key][1-lang]
         nav = header.replace('href="#', f'href="{home}#').replace(home+'#portfolio', url('work'))
         nav = re.sub(r'href="[^"]+" class="nav-lang"', f'href="{other}" class="nav-lang"', nav)
+        schema = page_schema(key, title, desc, canonical)
         title = escape(title + ' | Pensanta')
         desc = escape(desc)
         html = f"""<!DOCTYPE html>
@@ -136,6 +204,7 @@ for lang, home in enumerate(('/', '/en/')):
   <meta property="og:type" content="website" />
   <meta property="og:image" content="{ORIGIN}/og-image.jpg" />
   <link rel="icon" href="/favicon.svg" />
+  <script type="application/ld+json">{schema}</script>
   {fonts}
   {tracking}
 </head>
@@ -170,7 +239,7 @@ for lang, home in enumerate(('/', '/en/')):
     body = heading(t('Sitios web para empresas y profesionales', 'Websites for businesses and professionals'),
                    t('¿Qué necesita ver una persona antes de escribirte? En Buenos Aires diseñamos sitios que muestran tu trabajo y le dan al visitante un próximo paso claro.',
                      'We design websites in Buenos Aires around what a customer needs to see before reaching out. Explore the decisions behind four sites.'),
-                   preview('hormigon-acero'))
+                   preview('hormigon-acero', level=2))
     body += section(t('Una página para cada servicio', 'A page for each service'),
                     t('Organizamos tus servicios según las preguntas que recibís. Definimos qué fotos, textos y ejemplos hacen falta, diseñamos para celular y escritorio y conectamos cada página con tu canal de atención. Al publicar, revisamos qué páginas encuentra Google y medimos los clics de contacto.',
                       'We organize services around the questions customers ask, choose examples and images with you, and design for phones and desktops. We connect each page to the right contact channel, check indexing and measure contact clicks.'))
@@ -241,9 +310,16 @@ for lang, home in enumerate(('/', '/en/')):
         body += f'<a class="read-link" href="{live}" data-portfolio-name="{name}" target="_blank" rel="noopener noreferrer">{t("Visitar sitio","Visit site")}: {name} ↗</a>'
         body += section(t('La consulta','The visitor’s question'),need[lang])
         body += section(t('Cómo lo hicimos','How we built it'),design[lang])
+        path, step, explanation, link = walkthroughs[key]
+        body += section(step[lang], explanation[lang])
+        example = live.split('?')[0].rstrip('/') + path
+        body += f'<a class="read-link" href="{example}" target="_blank" rel="noopener noreferrer">{link[lang]} ↗</a>'
         body += section(t('Para tu proyecto','For your project'),detail[lang])
         body += links('web', 'work')
-        publish(key, t('Diseño web para ', 'Website design: ') + name, question[lang]+' '+design[lang].split('. ')[0]+'.',
+        intro = question[lang]
+        if not intro.endswith(('.', '?', '!')):
+            intro += '.'
+        publish(key, t('Diseño web para ', 'Website design: ') + name, intro+' '+design[lang].split('. ')[0]+'.',
                 body, action[lang], t('un sitio como el de ', 'a website like the one for ') + name)
 
 sitemap = Path('sitemap.xml')

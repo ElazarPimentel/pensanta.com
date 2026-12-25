@@ -15,6 +15,38 @@
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://pensanta.com/og-image.jpg" />
   <link rel="icon" href="/favicon.svg" />
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": "https://pensanta.com/en/projects/#page",
+  "url": "https://pensanta.com/en/projects/",
+  "name": "Website and web app portfolio",
+  "description": "Explore websites for businesses and professionals and four web applications for clinical education, designed and built by Pensanta.",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@id": "https://pensanta.com/en/#website"
+  },
+  "publisher": {
+    "@id": "https://pensanta.com/#business"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://pensanta.com/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Website and web app portfolio",
+        "item": "https://pensanta.com/en/projects/"
+      }
+    ]
+  }
+}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" />
@@ -27,8 +59,8 @@
 <header>
   <nav class="navbar" aria-label="Main navigation">
     <div class="nav-container">
-      <a href="/en/" class="logo" aria-label="Pensanta - Home">
-        <span class="logo-mark">P</span>
+      <a href="/en/" class="logo">
+        <span class="logo-mark" aria-hidden="true">P</span>
         <span class="logo-text">Pensanta</span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
@@ -108,7 +140,7 @@
         <button type="button" class="video-toggle" hidden data-resume="Resume videos">Pause videos</button>
         <div class="portfolio-grid">
 <article class="case-card">
-<a href="/en/projects/dra-andrea-esparza/" data-client-url="https://draandreaesparza.com?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" class="portfolio-item" style="animation-delay: 0s" data-portfolio-name="Dra. Andrea Esparza" aria-label="How we built it: Dra. Andrea Esparza">
+<a href="/en/projects/dra-andrea-esparza/" data-client-url="https://draandreaesparza.com?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" class="portfolio-item" style="animation-delay: 0s" data-portfolio-name="Dra. Andrea Esparza">
   <div class="portfolio-preview">
     <video class="portfolio-video" data-hero-src="/videos/hero/draandreaesparza-com.mp4" loop muted playsinline preload="none" poster="/videos/posters/draandreaesparza-com.webp">
       <source media="(max-width: 1024px)" src="/videos/single/draandreaesparza-com.mp4" type="video/mp4" />
@@ -117,13 +149,13 @@
   </div>
   <div class="portfolio-info">
     <span class="portfolio-category">Professional</span>
-    <h2 class="portfolio-name">Dra. Andrea Esparza</h2>
+    <h3 class="portfolio-name">Dra. Andrea Esparza</h3>
     <span class="portfolio-result">Family law articles and consultations</span>
   </div>
 </a>
 <div class="project-actions"><a href="/en/projects/dra-andrea-esparza/">How we built it</a><a href="https://draandreaesparza.com?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" target="_blank" rel="noopener noreferrer">Visit site ↗</a></div>
 </article>
-<a href="https://lodevictor.com?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" target="_blank" rel="noopener noreferrer" class="portfolio-item" style="animation-delay: 0.08s" data-portfolio-name="Lo de Victor" aria-label="View project: Lo de Victor">
+<a href="https://lodevictor.com?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" target="_blank" rel="noopener noreferrer" class="portfolio-item" style="animation-delay: 0.08s" data-portfolio-name="Lo de Victor">
   <div class="portfolio-preview">
     <video class="portfolio-video" data-hero-src="/videos/hero/lo-de-victor.mp4" loop muted playsinline preload="none" poster="/videos/posters/lo-de-victor.webp">
       <source media="(max-width: 1024px)" src="/videos/single/lo-de-victor.mp4" type="video/mp4" />
@@ -132,11 +164,11 @@
   </div>
   <div class="portfolio-info">
     <span class="portfolio-category">Food & Dining</span>
-    <h2 class="portfolio-name">Lo de Victor</h2>
+    <h3 class="portfolio-name">Lo de Victor</h3>
     <span class="portfolio-result">Online presence from scratch</span>
   </div>
 </a>
-<a href="https://rannelucciodontologia.com.ar?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" target="_blank" rel="noopener noreferrer" class="portfolio-item" style="animation-delay: 0.16s" data-portfolio-name="Rannelucci" aria-label="View project: Rannelucci">
+<a href="https://rannelucciodontologia.com.ar?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" target="_blank" rel="noopener noreferrer" class="portfolio-item" style="animation-delay: 0.16s" data-portfolio-name="Rannelucci">
   <div class="portfolio-preview">
     <video class="portfolio-video" data-hero-src="/videos/hero/rannelucci-odontologia.mp4" loop muted playsinline preload="none" poster="/videos/posters/rannelucci-odontologia.webp">
       <source media="(max-width: 1024px)" src="/videos/single/rannelucci-odontologia.mp4" type="video/mp4" />
@@ -145,12 +177,12 @@
   </div>
   <div class="portfolio-info">
     <span class="portfolio-category">Healthcare</span>
-    <h2 class="portfolio-name">Rannelucci</h2>
+    <h3 class="portfolio-name">Rannelucci</h3>
     <span class="portfolio-result">Professional online presence</span>
   </div>
 </a>
 <article class="case-card">
-<a href="/en/projects/puia-dental-care/" data-client-url="https://puiadentalcare.com?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" class="portfolio-item" style="animation-delay: 0.24s" data-portfolio-name="Puia Dental Care" aria-label="How we built it: Puia Dental Care">
+<a href="/en/projects/puia-dental-care/" data-client-url="https://puiadentalcare.com?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" class="portfolio-item" style="animation-delay: 0.24s" data-portfolio-name="Puia Dental Care">
   <div class="portfolio-preview">
     <video class="portfolio-video" data-hero-src="/videos/hero/puia.mp4" loop muted playsinline preload="none" poster="/videos/posters/puia.webp">
       <source media="(max-width: 1024px)" src="/videos/single/puia.mp4" type="video/mp4" />
@@ -159,13 +191,13 @@
   </div>
   <div class="portfolio-info">
     <span class="portfolio-category">Healthcare</span>
-    <h2 class="portfolio-name">Puia Dental Care</h2>
+    <h3 class="portfolio-name">Puia Dental Care</h3>
     <span class="portfolio-result">Treatment information and appointments</span>
   </div>
 </a>
 <div class="project-actions"><a href="/en/projects/puia-dental-care/">How we built it</a><a href="https://puiadentalcare.com?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" target="_blank" rel="noopener noreferrer">Visit site ↗</a></div>
 </article>
-<a href="https://kidsclubcafe.com.ar?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" target="_blank" rel="noopener noreferrer" class="portfolio-item" style="animation-delay: 0.32s" data-portfolio-name="Kids Club Cafe" aria-label="View project: Kids Club Cafe">
+<a href="https://kidsclubcafe.com.ar?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" target="_blank" rel="noopener noreferrer" class="portfolio-item" style="animation-delay: 0.32s" data-portfolio-name="Kids Club Cafe">
   <div class="portfolio-preview">
     <video class="portfolio-video" data-hero-src="/videos/hero/kidsclubcafe.mp4" loop muted playsinline preload="none" poster="/videos/posters/kidsclubcafe.webp">
       <source media="(max-width: 1024px)" src="/videos/single/kidsclubcafe.mp4" type="video/mp4" />
@@ -174,11 +206,11 @@
   </div>
   <div class="portfolio-info">
     <span class="portfolio-category">Food & Dining</span>
-    <h2 class="portfolio-name">Kids Club Cafe</h2>
+    <h3 class="portfolio-name">Kids Club Cafe</h3>
     <span class="portfolio-result">Online reservations active</span>
   </div>
 </a>
-<a href="https://saluduniversitaria.com.ar?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" target="_blank" rel="noopener noreferrer" class="portfolio-item" style="animation-delay: 0.4s" data-portfolio-name="Salud Universitaria" aria-label="View project: Salud Universitaria">
+<a href="https://saluduniversitaria.com.ar?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" target="_blank" rel="noopener noreferrer" class="portfolio-item" style="animation-delay: 0.4s" data-portfolio-name="Salud Universitaria">
   <div class="portfolio-preview">
     <video class="portfolio-video" data-hero-src="/videos/hero/saluduniversitaria-com-ar.mp4" loop muted playsinline preload="none" poster="/videos/posters/saluduniversitaria-com-ar.webp">
       <source media="(max-width: 1024px)" src="/videos/single/saluduniversitaria-com-ar.mp4" type="video/mp4" />
@@ -187,12 +219,12 @@
   </div>
   <div class="portfolio-info">
     <span class="portfolio-category">Healthcare</span>
-    <h2 class="portfolio-name">Salud Universitaria</h2>
+    <h3 class="portfolio-name">Salud Universitaria</h3>
     <span class="portfolio-result">Website: Digital presence for a medical practice in Recoleta, Buenos Aires.</span>
   </div>
 </a>
 <article class="case-card">
-<a href="/en/projects/hormigon-acero/" data-client-url="https://hormigonacero.com.ar?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" class="portfolio-item" style="animation-delay: 0.48s" data-portfolio-name="Hormigón Acero" aria-label="How we built it: Hormigón Acero">
+<a href="/en/projects/hormigon-acero/" data-client-url="https://hormigonacero.com.ar?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" class="portfolio-item" style="animation-delay: 0.48s" data-portfolio-name="Hormigón Acero">
   <div class="portfolio-preview">
     <video class="portfolio-video" data-hero-src="/videos/hero/hormigonacero-com-ar.mp4" loop muted playsinline preload="none" poster="/videos/posters/hormigonacero-com-ar.webp">
       <source media="(max-width: 1024px)" src="/videos/single/hormigonacero-com-ar.mp4" type="video/mp4" />
@@ -201,13 +233,13 @@
   </div>
   <div class="portfolio-info">
     <span class="portfolio-category">Engineering</span>
-    <h2 class="portfolio-name">Hormigón Acero</h2>
+    <h3 class="portfolio-name">Hormigón Acero</h3>
     <span class="portfolio-result">Website for a structural engineering practice in Lanús, Argentina, featuring structural design, assessment and reinforcement services and a portfolio of projects.</span>
   </div>
 </a>
 <div class="project-actions"><a href="/en/projects/hormigon-acero/">How we built it</a><a href="https://hormigonacero.com.ar?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" target="_blank" rel="noopener noreferrer">Visit site ↗</a></div>
 </article>
-<a href="https://hkseguridad.com.ar?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" target="_blank" rel="noopener noreferrer" class="portfolio-item" style="animation-delay: 0.56s" data-portfolio-name="HK Seguridad" aria-label="View project: HK Seguridad">
+<a href="https://hkseguridad.com.ar?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" target="_blank" rel="noopener noreferrer" class="portfolio-item" style="animation-delay: 0.56s" data-portfolio-name="HK Seguridad">
   <div class="portfolio-preview">
     <video class="portfolio-video" data-hero-src="/videos/hero/hkseguridad-com-ar.mp4" loop muted playsinline preload="none" poster="/videos/posters/hkseguridad-com-ar.webp">
       <source media="(max-width: 1024px)" src="/videos/single/hkseguridad-com-ar.mp4" type="video/mp4" />
@@ -216,11 +248,11 @@
   </div>
   <div class="portfolio-info">
     <span class="portfolio-category">Security</span>
-    <h2 class="portfolio-name">HK Seguridad</h2>
+    <h3 class="portfolio-name">HK Seguridad</h3>
     <span class="portfolio-result">Website for a security services and consulting company.</span>
   </div>
 </a>
-<a href="https://isecsecurity.com.ar?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" target="_blank" rel="noopener noreferrer" class="portfolio-item" style="animation-delay: 0.64s" data-portfolio-name="ISEC Security" aria-label="View project: ISEC Security">
+<a href="https://isecsecurity.com.ar?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" target="_blank" rel="noopener noreferrer" class="portfolio-item" style="animation-delay: 0.64s" data-portfolio-name="ISEC Security">
   <div class="portfolio-preview">
     <video class="portfolio-video" data-hero-src="/videos/hero/isec-security.mp4" loop muted playsinline preload="none" poster="/videos/posters/isec-security.webp">
       <source media="(max-width: 1024px)" src="/videos/single/isec-security.mp4" type="video/mp4" />
@@ -229,11 +261,11 @@
   </div>
   <div class="portfolio-info">
     <span class="portfolio-category">Security</span>
-    <h2 class="portfolio-name">ISEC Security</h2>
+    <h3 class="portfolio-name">ISEC Security</h3>
     <span class="portfolio-result">Website for a security and monitoring company in Buenos Aires.</span>
   </div>
 </a>
-<a href="https://licmarianodominguez.com.ar?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" target="_blank" rel="noopener noreferrer" class="portfolio-item" style="animation-delay: 0.72s" data-portfolio-name="Lic. Mariano Domínguez" aria-label="View project: Lic. Mariano Domínguez">
+<a href="https://licmarianodominguez.com.ar?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" target="_blank" rel="noopener noreferrer" class="portfolio-item" style="animation-delay: 0.72s" data-portfolio-name="Lic. Mariano Domínguez">
   <div class="portfolio-preview">
     <video class="portfolio-video" data-hero-src="/videos/hero/mariano-dominguez.mp4" loop muted playsinline preload="none" poster="/videos/posters/mariano-dominguez.webp">
       <source media="(max-width: 1024px)" src="/videos/single/mariano-dominguez.mp4" type="video/mp4" />
@@ -242,11 +274,11 @@
   </div>
   <div class="portfolio-info">
     <span class="portfolio-category">Hypnotherapy</span>
-    <h2 class="portfolio-name">Lic. Mariano Domínguez</h2>
+    <h3 class="portfolio-name">Lic. Mariano Domínguez</h3>
     <span class="portfolio-result">Clinical hypnotherapy practice in Buenos Aires with treatment information and appointment requests.</span>
   </div>
 </a>
-<a href="https://licdaianamarino.com.ar?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" target="_blank" rel="noopener noreferrer" class="portfolio-item" style="animation-delay: 0.80s" data-portfolio-name="Lic. Daiana Marino" aria-label="View project: Lic. Daiana Marino">
+<a href="https://licdaianamarino.com.ar?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" target="_blank" rel="noopener noreferrer" class="portfolio-item" style="animation-delay: 0.80s" data-portfolio-name="Lic. Daiana Marino">
   <div class="portfolio-preview">
     <video class="portfolio-video" data-hero-src="/videos/hero/daiana-marino.mp4" loop muted playsinline preload="none" poster="/videos/posters/daiana-marino.webp">
       <source media="(max-width: 1024px)" src="/videos/single/daiana-marino.mp4" type="video/mp4" />
@@ -255,11 +287,11 @@
   </div>
   <div class="portfolio-info">
     <span class="portfolio-category">Educational psychology</span>
-    <h2 class="portfolio-name">Lic. Daiana Marino</h2>
+    <h3 class="portfolio-name">Lic. Daiana Marino</h3>
     <span class="portfolio-result">Educational psychology practice with assessment guides, consultation options and appointment booking.</span>
   </div>
 </a>
-<a href="https://josemauriciodipietro.com.ar?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" target="_blank" rel="noopener noreferrer" class="portfolio-item" style="animation-delay: 0.88s" data-portfolio-name="José Mauricio Di Pietro" aria-label="View project: José Mauricio Di Pietro">
+<a href="https://josemauriciodipietro.com.ar?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" target="_blank" rel="noopener noreferrer" class="portfolio-item" style="animation-delay: 0.88s" data-portfolio-name="José Mauricio Di Pietro">
   <div class="portfolio-preview">
     <video class="portfolio-video" data-hero-src="/videos/hero/jose-mauricio-di-pietro.mp4" loop muted playsinline preload="none" poster="/videos/posters/jose-mauricio-di-pietro.webp">
       <source media="(max-width: 1024px)" src="/videos/single/jose-mauricio-di-pietro.mp4" type="video/mp4" />
@@ -268,11 +300,11 @@
   </div>
   <div class="portfolio-info">
     <span class="portfolio-category">Technology</span>
-    <h2 class="portfolio-name">José Mauricio Di Pietro</h2>
+    <h3 class="portfolio-name">José Mauricio Di Pietro</h3>
     <span class="portfolio-result">Bilingual portfolio featuring a full-stack developer’s experience, projects and education.</span>
   </div>
 </a>
-<a href="https://elazarpimentel.com.ar?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" target="_blank" rel="noopener noreferrer" class="portfolio-item" style="animation-delay: 1.04s" data-portfolio-name="Elazar Pimentel" aria-label="View project: Elazar Pimentel">
+<a href="https://elazarpimentel.com.ar?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" target="_blank" rel="noopener noreferrer" class="portfolio-item" style="animation-delay: 1.04s" data-portfolio-name="Elazar Pimentel">
   <div class="portfolio-preview">
     <video class="portfolio-video" data-hero-src="/videos/hero/elazar-pimentel.mp4" loop muted playsinline preload="none" poster="/videos/posters/elazar-pimentel.webp">
       <source media="(max-width: 1024px)" src="/videos/single/elazar-pimentel.mp4" type="video/mp4" />
@@ -281,12 +313,12 @@
   </div>
   <div class="portfolio-info">
     <span class="portfolio-category">Consulting</span>
-    <h2 class="portfolio-name">Elazar Pimentel</h2>
+    <h3 class="portfolio-name">Elazar Pimentel</h3>
     <span class="portfolio-result">Bilingual website for project management consulting and custom software development.</span>
   </div>
 </a>
 <article class="case-card">
-<a href="/en/projects/aquilon/" data-client-url="https://aquilon.com.ar?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" class="portfolio-item" style="animation-delay: 1.12s" data-portfolio-name="Aquilón" aria-label="How we built it: Aquilón">
+<a href="/en/projects/aquilon/" data-client-url="https://aquilon.com.ar?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" class="portfolio-item" style="animation-delay: 1.12s" data-portfolio-name="Aquilón">
   <div class="portfolio-preview">
     <video class="portfolio-video" data-hero-src="/videos/hero/aquilon.mp4" loop muted playsinline preload="none" poster="/videos/posters/aquilon.webp">
       <source media="(max-width: 1024px)" src="/videos/single/aquilon.mp4" type="video/mp4" />
@@ -295,7 +327,7 @@
   </div>
   <div class="portfolio-info">
     <span class="portfolio-category">Sailing</span>
-    <h2 class="portfolio-name">Aquilón</h2>
+    <h3 class="portfolio-name">Aquilón</h3>
     <span class="portfolio-result">Sailing school in San Fernando featuring sailing courses, boat trips and boatyard services.</span>
   </div>
 </a>
