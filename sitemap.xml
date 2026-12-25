@@ -19,4 +19,88 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
+  <url>
+    <loc>https://pensanta.com/proyectos/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pensanta.com/proyectos/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pensanta.com/en/projects/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pensanta.com/proyectos/" />
+  </url>
+  <url>
+    <loc>https://pensanta.com/en/projects/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pensanta.com/proyectos/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pensanta.com/en/projects/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pensanta.com/proyectos/" />
+  </url>
+  <url>
+    <loc>https://pensanta.com/sitios-web/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pensanta.com/sitios-web/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pensanta.com/en/websites/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pensanta.com/sitios-web/" />
+  </url>
+  <url>
+    <loc>https://pensanta.com/en/websites/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pensanta.com/sitios-web/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pensanta.com/en/websites/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pensanta.com/sitios-web/" />
+  </url>
+  <url>
+    <loc>https://pensanta.com/aplicaciones-web-a-medida/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pensanta.com/aplicaciones-web-a-medida/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pensanta.com/en/custom-web-apps/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pensanta.com/aplicaciones-web-a-medida/" />
+  </url>
+  <url>
+    <loc>https://pensanta.com/en/custom-web-apps/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pensanta.com/aplicaciones-web-a-medida/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pensanta.com/en/custom-web-apps/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pensanta.com/aplicaciones-web-a-medida/" />
+  </url>
+  <url>
+    <loc>https://pensanta.com/proyectos/hormigon-acero/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pensanta.com/proyectos/hormigon-acero/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pensanta.com/en/projects/hormigon-acero/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pensanta.com/proyectos/hormigon-acero/" />
+  </url>
+  <url>
+    <loc>https://pensanta.com/en/projects/hormigon-acero/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pensanta.com/proyectos/hormigon-acero/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pensanta.com/en/projects/hormigon-acero/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pensanta.com/proyectos/hormigon-acero/" />
+  </url>
+  <url>
+    <loc>https://pensanta.com/proyectos/aquilon/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pensanta.com/proyectos/aquilon/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pensanta.com/en/projects/aquilon/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pensanta.com/proyectos/aquilon/" />
+  </url>
+  <url>
+    <loc>https://pensanta.com/en/projects/aquilon/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pensanta.com/proyectos/aquilon/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pensanta.com/en/projects/aquilon/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pensanta.com/proyectos/aquilon/" />
+  </url>
+  <url>
+    <loc>https://pensanta.com/proyectos/puia-dental-care/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pensanta.com/proyectos/puia-dental-care/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pensanta.com/en/projects/puia-dental-care/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pensanta.com/proyectos/puia-dental-care/" />
+  </url>
+  <url>
+    <loc>https://pensanta.com/en/projects/puia-dental-care/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pensanta.com/proyectos/puia-dental-care/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pensanta.com/en/projects/puia-dental-care/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pensanta.com/proyectos/puia-dental-care/" />
+  </url>
+  <url>
+    <loc>https://pensanta.com/proyectos/dra-andrea-esparza/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pensanta.com/proyectos/dra-andrea-esparza/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pensanta.com/en/projects/dra-andrea-esparza/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pensanta.com/proyectos/dra-andrea-esparza/" />
+  </url>
+  <url>
+    <loc>https://pensanta.com/en/projects/dra-andrea-esparza/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pensanta.com/proyectos/dra-andrea-esparza/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pensanta.com/en/projects/dra-andrea-esparza/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pensanta.com/proyectos/dra-andrea-esparza/" />
+  </url>
 </urlset>

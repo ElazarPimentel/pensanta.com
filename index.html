@@ -41,7 +41,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" /></noscript>
   <link rel="stylesheet" href="/styles.css" />
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}function trackWhatsAppConversion(){gtag('event','generate_lead',{'event_category':'engagement','event_label':'whatsapp_click'})}function trackPortfolioClick(siteName){gtag('event','view_item',{'event_category':'portfolio','event_label':siteName})}function trackToolUsage(toolName){gtag('event','tool_usage',{'event_category':'tools','event_label':toolName})}</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}function trackWhatsAppConversion(){gtag('event','whatsapp_click',{'event_category':'engagement','event_label':'whatsapp_click'})}function trackPortfolioClick(siteName){gtag('event','view_item',{'event_category':'portfolio','event_label':siteName})}function trackToolUsage(toolName){gtag('event','tool_usage',{'event_category':'tools','event_label':toolName})}</script>
 
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://pensanta.com/#website","name":"Pensanta - Desarrollo Web Buenos Aires","url":"https://pensanta.com","description":"Pensanta es una consultora de Buenos Aires. Desarrollamos sitios web para atraer clientes y aplicaciones web a medida para organizar el trabajo de tu equipo.","inLanguage":["es-AR","en"]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://pensanta.com/#business","name":"Pensanta","alternateName":"Pensanta - Desarrollo Web","description":"Pensanta es una consultora de Buenos Aires. Desarrollamos sitios web para atraer clientes y aplicaciones web a medida para organizar el trabajo de tu equipo.","url":"https://pensanta.com","email":"elazar.pimentel@pensanta.com","telephone":"+54-9-11-3799-0312","image":"https://pensanta.com/og-image.jpg","logo":"https://pensanta.com/favicon.svg","founder":{"@type":"Person","name":"Elazar Pimentel","url":"https://elazarpimentel.com"},"sameAs":["https://wa.me/5491137990312","https://www.linkedin.com/in/elazarpimentel/"],"contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"elazar.pimentel@pensanta.com","telephone":"+54-9-11-3799-0312","url":"https://wa.me/5491137990312","areaServed":"AR","availableLanguage":["Spanish","English"]},"address":{"@type":"PostalAddress","addressLocality":"Ciudad Autónoma de Buenos Aires","addressRegion":"CABA","addressCountry":"AR"},"priceRange":"$$","currenciesAccepted":"ARS, USD","serviceType":["Desarrollo Web","Aplicaciones Web","Landing Pages","Sitios Web","E-commerce","Tiendas Online"],"areaServed":{"@type":"City","name":"Buenos Aires"}}</script>
@@ -63,7 +63,7 @@
       </button>
       <div id="site-nav" class="nav-links">
         <a href="#servicios">Servicios</a>
-        <a href="#portfolio">Portfolio</a>
+        <a href="/proyectos/">Portfolio</a>
         <a href="#equipo">Equipo</a>
         <a href="#contacto" class="nav-cta">Contactar</a>
         <a href="/en/" class="nav-lang">English</a>
@@ -88,8 +88,8 @@
           <span class="btn-icon">💬</span>
           Hablemos por WhatsApp
         </a>
-        <a href="#websites" class="btn-secondary">Ver sitios web</a>
-        <a href="#apps" class="btn-secondary">Ver aplicaciones</a>
+        <a href="/proyectos/#websites" class="btn-secondary">Ver sitios web</a>
+        <a href="/proyectos/#apps" class="btn-secondary">Ver aplicaciones</a>
       </div>
       <div class="hero-trust">
         <div class="trust-item"><span class="trust-number">50+</span><span class="trust-label">Proyectos</span></div>
@@ -135,14 +135,14 @@
   <h3 class="service-title">Sitios web</h3>
   <p class="service-description">Desde una página para una campaña hasta una tienda online. Tus clientes pueden conocer tus servicios, pedir un presupuesto o hacer una compra.</p>
   <ul class="service-features"><li>Diseño para celulares y computadoras</li><li>Posicionamiento en buscadores</li><li>Pagos online con Mercado Pago</li></ul>
-  <a class="service-link" href="#websites">Ver sitios web</a>
+  <a class="service-link" href="/sitios-web/">Diseño de sitios web →</a>
 </div>
 <div class="service-card" style="animation-delay: 0.1s">
   <span class="service-icon">◇</span>
   <h3 class="service-title">Aplicaciones web</h3>
   <p class="service-description">Diseñamos sistemas que siguen los pasos de tu equipo. Por ejemplo, un alumno registra una práctica y su docente la revisa y le deja una devolución.</p>
   <ul class="service-features"><li>Formularios a medida</li><li>Permisos según el rol</li><li>Seguimiento y reportes</li></ul>
-  <a class="service-link" href="#apps">Ver aplicaciones web</a>
+  <a class="service-link" href="/aplicaciones-web-a-medida/">Aplicaciones web a medida →</a>
 </div>
       </div>
     </div>
@@ -155,8 +155,10 @@
         <h2 class="section-title">Proyectos de Pensanta</h2>
       </div>
       <nav class="portfolio-nav" aria-label="Tipos de proyecto">
+        <a href="/proyectos/">Ver portfolio completo →</a>
         <a href="#apps">Aplicaciones web</a>
         <a href="#websites">Sitios web</a>
+        <a href="/sitios-web/#inmobiliarias">Propuesta para inmobiliarias</a>
       </nav>
       <section id="apps" class="portfolio-group">
         <h3>Aplicaciones web</h3>
@@ -166,21 +168,25 @@
             <span class="portfolio-category">Endodoncia</span>
             <h4 class="portfolio-name">Mars</h4>
             <p>Los estudiantes registran el tratamiento de cada pieza dental y consultan las correcciones de sus docentes.</p>
+            <a class="service-link" href="https://mars-evolutiva.pensanta.com/demo" target="_blank" rel="noopener noreferrer" data-demo="mars">Probar Mars sin cuenta ↗</a>
           </article>
           <article class="app-project">
             <span class="portfolio-category">Cirugía bucomaxilofacial</span>
             <h4 class="portfolio-name">Venus</h4>
             <p>Los profesionales de posgrado registran sus intervenciones por sede y distinguen en cuáles operaron, asistieron u observaron.</p>
+            <a class="service-link" href="https://cmfpost-evolutiva.pensanta.com/demo" target="_blank" rel="noopener noreferrer" data-demo="venus">Probar Venus sin cuenta ↗</a>
           </article>
           <article class="app-project">
             <span class="portfolio-category">Odontología</span>
             <h4 class="portfolio-name">Pluto</h4>
             <p>Los estudiantes registran sus prácticas clínicas y los docentes revisan el avance de cada alumno.</p>
+            <a class="service-link" href="https://evolutiva.pensanta.com/demo" target="_blank" rel="noopener noreferrer" data-demo="pluto">Probar Pluto sin cuenta ↗</a>
           </article>
           <article class="app-project">
             <span class="portfolio-category">Implantología</span>
             <h4 class="portfolio-name">Terra</h4>
             <p>Los profesionales de la especialidad llevan un registro de sus prácticas clínicas y del rol que cumplieron en cada intervención.</p>
+            <a class="service-link" href="https://terra-enamel.pensanta.com/demo" target="_blank" rel="noopener noreferrer" data-demo="terra">Probar Terra sin cuenta ↗</a>
           </article>
         </div>
       </section>
@@ -189,7 +195,8 @@
         <p class="section-subtitle">Sitios para profesionales, comercios y empresas de servicios.</p>
         <button type="button" class="video-toggle" hidden data-resume="Reanudar videos">Pausar videos</button>
         <div class="portfolio-grid">
-<a href="https://draandreaesparza.com?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" target="_blank" rel="noopener noreferrer" class="portfolio-item" style="animation-delay: 0s" data-portfolio-name="Dra. Andrea Esparza" aria-label="Ver proyecto: Dra. Andrea Esparza">
+<article class="case-card">
+<a href="/proyectos/dra-andrea-esparza/" data-client-url="https://draandreaesparza.com?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" class="portfolio-item" style="animation-delay: 0s" data-portfolio-name="Dra. Andrea Esparza" aria-label="Cómo lo hicimos: Dra. Andrea Esparza">
   <div class="portfolio-preview">
     <video class="portfolio-video" data-hero-src="/videos/hero/draandreaesparza-com.mp4" loop muted playsinline preload="none" poster="/videos/posters/draandreaesparza-com.webp">
       <source media="(max-width: 1024px)" src="/videos/single/draandreaesparza-com.mp4" type="video/mp4" />
@@ -199,9 +206,11 @@
   <div class="portfolio-info">
     <span class="portfolio-category">Profesional</span>
     <h3 class="portfolio-name">Dra. Andrea Esparza</h3>
-    <span class="portfolio-result">Imagen profesional renovada</span>
+    <span class="portfolio-result">Artículos y consultas de derecho de familia</span>
   </div>
 </a>
+<div class="project-actions"><a href="/proyectos/dra-andrea-esparza/">Cómo lo hicimos</a><a href="https://draandreaesparza.com?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" target="_blank" rel="noopener noreferrer">Visitar sitio ↗</a></div>
+</article>
 <a href="https://lodevictor.com?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" target="_blank" rel="noopener noreferrer" class="portfolio-item" style="animation-delay: 0.08s" data-portfolio-name="Lo de Victor" aria-label="Ver proyecto: Lo de Victor">
   <div class="portfolio-preview">
     <video class="portfolio-video" data-hero-src="/videos/hero/lo-de-victor.mp4" loop muted playsinline preload="none" poster="/videos/posters/lo-de-victor.webp">
@@ -228,7 +237,8 @@
     <span class="portfolio-result">Presencia profesional online</span>
   </div>
 </a>
-<a href="https://puiadentalcare.com?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" target="_blank" rel="noopener noreferrer" class="portfolio-item" style="animation-delay: 0.24s" data-portfolio-name="Puia Dental Care" aria-label="Ver proyecto: Puia Dental Care">
+<article class="case-card">
+<a href="/proyectos/puia-dental-care/" data-client-url="https://puiadentalcare.com?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" class="portfolio-item" style="animation-delay: 0.24s" data-portfolio-name="Puia Dental Care" aria-label="Cómo lo hicimos: Puia Dental Care">
   <div class="portfolio-preview">
     <video class="portfolio-video" data-hero-src="/videos/hero/puia.mp4" loop muted playsinline preload="none" poster="/videos/posters/puia.webp">
       <source media="(max-width: 1024px)" src="/videos/single/puia.mp4" type="video/mp4" />
@@ -238,9 +248,11 @@
   <div class="portfolio-info">
     <span class="portfolio-category">Salud</span>
     <h3 class="portfolio-name">Puia Dental Care</h3>
-    <span class="portfolio-result">Pacientes nuevos vía Google</span>
+    <span class="portfolio-result">Orientación sobre tratamientos y turnos</span>
   </div>
 </a>
+<div class="project-actions"><a href="/proyectos/puia-dental-care/">Cómo lo hicimos</a><a href="https://puiadentalcare.com?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" target="_blank" rel="noopener noreferrer">Visitar sitio ↗</a></div>
+</article>
 <a href="https://kidsclubcafe.com.ar?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" target="_blank" rel="noopener noreferrer" class="portfolio-item" style="animation-delay: 0.32s" data-portfolio-name="Kids Club Café" aria-label="Ver proyecto: Kids Club Café">
   <div class="portfolio-preview">
     <video class="portfolio-video" data-hero-src="/videos/hero/kidsclubcafe.mp4" loop muted playsinline preload="none" poster="/videos/posters/kidsclubcafe.webp">
@@ -267,7 +279,8 @@
     <span class="portfolio-result">Sitio web: Presencia Digital para Consultorio Médico en Recoleta, CABA.</span>
   </div>
 </a>
-<a href="https://hormigonacero.com.ar?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" target="_blank" rel="noopener noreferrer" class="portfolio-item" style="animation-delay: 0.48s" data-portfolio-name="Hormigón Acero" aria-label="Ver proyecto: Hormigón Acero">
+<article class="case-card">
+<a href="/proyectos/hormigon-acero/" data-client-url="https://hormigonacero.com.ar?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" class="portfolio-item" style="animation-delay: 0.48s" data-portfolio-name="Hormigón Acero" aria-label="Cómo lo hicimos: Hormigón Acero">
   <div class="portfolio-preview">
     <video class="portfolio-video" data-hero-src="/videos/hero/hormigonacero-com-ar.mp4" loop muted playsinline preload="none" poster="/videos/posters/hormigonacero-com-ar.webp">
       <source media="(max-width: 1024px)" src="/videos/single/hormigonacero-com-ar.mp4" type="video/mp4" />
@@ -280,6 +293,8 @@
     <span class="portfolio-result">Sitio web para un estudio de ingeniería estructural en Lanús, Argentina, con información sobre cálculo, evaluación y refuerzo de estructuras y una selección de obras.</span>
   </div>
 </a>
+<div class="project-actions"><a href="/proyectos/hormigon-acero/">Cómo lo hicimos</a><a href="https://hormigonacero.com.ar?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" target="_blank" rel="noopener noreferrer">Visitar sitio ↗</a></div>
+</article>
 <a href="https://hkseguridad.com.ar?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" target="_blank" rel="noopener noreferrer" class="portfolio-item" style="animation-delay: 0.56s" data-portfolio-name="HK Seguridad" aria-label="Ver proyecto: HK Seguridad">
   <div class="portfolio-preview">
     <video class="portfolio-video" data-hero-src="/videos/hero/hkseguridad-com-ar.mp4" loop muted playsinline preload="none" poster="/videos/posters/hkseguridad-com-ar.webp">
@@ -358,7 +373,8 @@
     <span class="portfolio-result">Sitio bilingüe de consultoría en gestión de proyectos y desarrollo de software a medida.</span>
   </div>
 </a>
-<a href="https://aquilon.com.ar?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" target="_blank" rel="noopener noreferrer" class="portfolio-item" style="animation-delay: 1.12s" data-portfolio-name="Aquilón" aria-label="Ver proyecto: Aquilón">
+<article class="case-card">
+<a href="/proyectos/aquilon/" data-client-url="https://aquilon.com.ar?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" class="portfolio-item" style="animation-delay: 1.12s" data-portfolio-name="Aquilón" aria-label="Cómo lo hicimos: Aquilón">
   <div class="portfolio-preview">
     <video class="portfolio-video" data-hero-src="/videos/hero/aquilon.mp4" loop muted playsinline preload="none" poster="/videos/posters/aquilon.webp">
       <source media="(max-width: 1024px)" src="/videos/single/aquilon.mp4" type="video/mp4" />
@@ -371,6 +387,8 @@
     <span class="portfolio-result">Escuela de navegación en San Fernando con cursos de vela, paseos en velero y servicios de astillero.</span>
   </div>
 </a>
+<div class="project-actions"><a href="/proyectos/aquilon/">Cómo lo hicimos</a><a href="https://aquilon.com.ar?utm_source=pensanta.com&utm_medium=portfolio&utm_campaign=portfolio" target="_blank" rel="noopener noreferrer">Visitar sitio ↗</a></div>
+</article>
         </div>
       </section>
       <div class="portfolio-cta"><a href="https://wa.me/5491137990312?text=Hola!%20Vengo%20de%20pensanta.com%20-%20me%20interesa%20un%20proyecto%20web" target="_blank" rel="noopener noreferrer" class="btn-primary" data-track-whatsapp aria-label="Solicitar cotización por WhatsApp">Quiero un proyecto así</a></div>
@@ -641,7 +659,7 @@
       <span class="version">v1.2.0</span>
       <nav class="footer-links" aria-label="Enlaces del pie de página">
         <a href="#servicios">Servicios</a>
-        <a href="#portfolio">Portfolio</a>
+        <a href="/proyectos/">Portfolio</a>
         <a href="#equipo">Equipo</a>
         <a href="#contacto">Contactar</a>
         <a href="https://www.linkedin.com/in/elazarpimentel/" target="_blank" rel="noopener noreferrer">LinkedIn</a>

@@ -26,6 +26,12 @@
     })
   }
 
+  document.querySelectorAll('[data-demo]').forEach(link => {
+    link.addEventListener('click', () => {
+      window.gtag?.('event', 'demo_click', { app_name: link.dataset.demo })
+    })
+  })
+
   document.querySelectorAll('[data-track-whatsapp]').forEach(link => {
     link.addEventListener('click', () => {
       if (typeof window.trackWhatsAppConversion === 'function') {
@@ -67,12 +73,13 @@
     const others = projects.filter(({ video }) => video.dataset.heroSrc !== previous)
     const choices = others.length ? others : projects
     const { card: project, video } = choices[Math.floor(Math.random() * choices.length)]
-    const url = new URL(project.href)
+    const url = new URL(project.dataset.clientUrl || project.href)
     url.searchParams.set('utm_medium', 'hero')
     url.searchParams.set('utm_campaign', 'showcase')
     hero.href = url.href
     hero.dataset.portfolioName = project.dataset.portfolioName
-    hero.setAttribute('aria-label', project.getAttribute('aria-label'))
+    const verb = document.documentElement.lang.startsWith('es') ? 'Visitar sitio' : 'Visit site'
+    hero.setAttribute('aria-label', verb + ': ' + project.dataset.portfolioName)
     label.textContent = project.dataset.portfolioName
     preview.preload = 'metadata'
     preview.poster = video.poster
