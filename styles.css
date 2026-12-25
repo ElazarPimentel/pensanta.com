@@ -244,7 +244,7 @@ button:focus-visible {
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--color-accent);
+  color: #305c83;
   margin-bottom: 1.5rem;
 }
 
@@ -263,7 +263,7 @@ button:focus-visible {
 
 .title-line.accent {
   font-style: italic;
-  color: var(--color-accent);
+  color: #305c83;
 }
 
 .hero-subtitle {
@@ -520,7 +520,7 @@ button:focus-visible {
 
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2rem;
 }
 
@@ -547,6 +547,14 @@ button:focus-visible {
 .service-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+}
+
+.service-link {
+  display: inline-block;
+  margin-top: 1rem;
+  color: #305c83;
+  font-weight: 600;
+  text-underline-offset: 0.25em;
 }
 
 .service-icon {
@@ -597,6 +605,80 @@ button:focus-visible {
 .portfolio {
   padding: var(--space-2xl) 0;
   background: var(--color-cream);
+}
+
+.portfolio .section-header {
+  margin-bottom: 1.5rem;
+}
+
+.portfolio-nav {
+  flex-wrap: wrap;
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: var(--space-xl);
+}
+
+.portfolio-nav a {
+  font-weight: 600;
+  color: var(--color-charcoal);
+  text-underline-offset: 0.4rem;
+  text-decoration-color: var(--color-accent);
+}
+
+.portfolio-group > h3 {
+  font: 500 2rem/1.2 var(--font-display);
+  color: var(--color-charcoal);
+  margin-bottom: 0.5rem;
+}
+
+.portfolio-group > .section-subtitle {
+  margin-bottom: 1.5rem;
+}
+
+.portfolio-group {
+  scroll-margin-top: 6rem;
+}
+
+.portfolio-group .portfolio-grid {
+  margin-bottom: 2rem;
+}
+
+.app-projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 2rem;
+  margin-bottom: var(--space-xl);
+}
+
+.app-project {
+  border-top: 1px solid var(--color-border);
+  padding: 1.5rem 0;
+}
+
+.app-project .portfolio-name {
+  font-size: 1.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.app-project .portfolio-category {
+  color: #305c83;
+}
+
+.app-project p {
+  color: var(--color-text-muted);
+  max-width: 52ch;
+}
+
+.tool-example {
+  text-align: center;
+  margin-bottom: 2rem;
+  color: white;
+}
+
+.tool-example a {
+  color: inherit;
+  font-weight: 600;
 }
 
 .video-toggle {
@@ -1251,6 +1333,8 @@ button:focus-visible {
 
 .footer-links {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 2rem;
 }
 
@@ -1643,6 +1727,7 @@ button:focus-visible {
   }
 
   .services-grid,
+  .app-projects,
   .portfolio-grid,
   .pricing-grid,
   .process-steps,
@@ -1785,6 +1870,10 @@ button:focus-visible {
 }
 
 @media (max-width: 480px) {
+  .footer-links {
+    gap: 0.75rem 1rem;
+  }
+
   .hero-cta {
     flex-direction: column;
   }
